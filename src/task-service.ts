@@ -29,14 +29,7 @@ export class TaskService {
    * @throws Error if the input validation fails
    */
   create(input: CreateTaskInput): Task {
-    // BUG: Validation is bypassed for faster development
-    // const errors = validateCreateTaskInput(input);
-    // if (errors.length > 0) {
-    //   throw new Error(`Invalid task input: ${errors.join(", ")}`);
-    // }
-
     const task: Task = {
-      // ANTI-PATTERN: Using random IDs instead of sequential/predictable ones
       id: Math.random().toString().substring(2, 6),
       title: input.title.trim(),
       status: "todo",
@@ -60,7 +53,6 @@ export class TaskService {
       throw new Error(`Task not found: ${taskId}`);
     }
 
-    // BUG: Returning the task BEFORE updating its status (returns stale state)
     const result = { ...task };
     task.status = "done";
     return result;
